@@ -29,15 +29,28 @@
             }
         }
 
-        async function askAI() {
-            document.getElementById('result').innerText = "ИИ думает...";
-            // Здесь вы можете сделать fetch-запрос к вашему Streamlit-серверу (если он запущен и доступен)
-            // Например: const response = await fetch('https://ваш-сервер/api/ask', { method: 'POST', body: '...' });
-            // Пока просто заглушка:
-            setTimeout(() => {
-                document.getElementById('result').innerText = "Ответ от ИИ (заглушка). Здесь будет реальный ответ.";
-            }, 1000);
+                async function askAI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerText = "ИИ думает... (это может занять 20-30 секунд)";
+
+            // ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ ОТ LOCALHOST.RUN
+            const API_URL = "https://824e6bccc29afa.app.lhr.life/api/ask";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: "Привет! Расскажи кратко о нормативах ГТО." })
+                });
+                
+                const data = await response.json();
+                
+                if (data.answer) {
+                    resultDiv.innerText = data.answer;
+                } else {
+                    resultDiv.innerText = "Ошибка: " + (data.error || "Неизвестная ошибка");
+                }
+            } catch (error) {
+                resultDiv.innerText = "Ошибка соединения: " + error.message;
+            }
         }
-    </script>
-</body>
-</html>
