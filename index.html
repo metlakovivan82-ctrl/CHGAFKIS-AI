@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Помощник Академии</title>
+    <!-- Подключаем библиотеку MAX Bridge -->
+    <script src="https://static.max.ru/bridge.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f8fafc; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        button { background: #003366; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>👋 Привет, <span id="user-name">Гость</span>!</h2>
+        <p>Это мини-приложение Помощника ЧГАФКиС.</p>
+        <button onclick="askAI()">Спросить ИИ</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        // Инициализация MAX Bridge
+        if (window.WebApp) {
+            window.WebApp.ready(); // Сообщаем MAX, что приложение готово
+            const user = window.WebApp.initDataUnsafe?.user;
+            if (user) {
+                document.getElementById('user-name').innerText = user.first_name;
+            }
+        }
+
+        async function askAI() {
+            document.getElementById('result').innerText = "ИИ думает...";
+            // Здесь вы можете сделать fetch-запрос к вашему Streamlit-серверу (если он запущен и доступен)
+            // Например: const response = await fetch('https://ваш-сервер/api/ask', { method: 'POST', body: '...' });
+            // Пока просто заглушка:
+            setTimeout(() => {
+                document.getElementById('result').innerText = "Ответ от ИИ (заглушка). Здесь будет реальный ответ.";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
