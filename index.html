@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Помощник Академии</title>
-    <!-- Подключаем библиотеку MAX Bridge -->
+    <!-- Подключаем библиотеку MAX Bridge (может не работать в обычном браузере, это нормально) -->
     <script src="https://static.max.ru/bridge.js"></script>
     <style>
         body { font-family: sans-serif; padding: 20px; background: #f8fafc; }
-        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        button { background: #003366; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto; }
+        button { background: #003366; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #4da6ff; }
+        #result { margin-top: 20px; font-weight: bold; color: #333; }
     </style>
 </head>
 <body>
@@ -20,16 +22,21 @@
     </div>
 
     <script>
-        // Инициализация MAX Bridge
+        // 1. Инициализация MAX Bridge (безопасная проверка)
         if (window.WebApp) {
-            window.WebApp.ready(); // Сообщаем MAX, что приложение готово
-            const user = window.WebApp.initDataUnsafe?.user;
-            if (user) {
-                document.getElementById('user-name').innerText = user.first_name;
+            try {
+                window.WebApp.ready();
+                const user = window.WebApp.initDataUnsafe?.user;
+                if (user) {
+                    document.getElementById('user-name').innerText = user.first_name;
+                }
+            } catch (e) {
+                console.log("MAX Bridge не загружен (работаем в обычном браузере)");
             }
         }
 
-                async function askAI() {
+        // 2. Функция для отправки запроса
+        async function askAI() {
             const resultDiv = document.getElementById('result');
             resultDiv.innerText = "ИИ думает... (это может занять 20-30 секунд)";
 
@@ -54,3 +61,6 @@
                 resultDiv.innerText = "Ошибка соединения: " + error.message;
             }
         }
+    </script>
+</body>
+</html>
